@@ -1,0 +1,88 @@
+cabal-version:       3.4
+name:                xaes256gcm
+version:             0.0.1.0
+synopsis:            XAES-256-GCM extended-nonce AEAD
+description:
+  Haskell implementation of
+  [XAES-256-GCM](https://c2sp.org/XAES-256-GCM) and
+  [KC-XAES-256](https://eprint.iacr.org/2025/758.pdf).
+author:              Luke Nadur
+maintainer:          Luke Nadur
+license:             MIT
+license-file:        LICENSE
+category:            Cryptography
+homepage:            https://github.com/intricate/xaes256gcm
+bug-reports:         https://github.com/intricate/xaes256gcm/issues
+build-type:          Simple
+tested-with:         GHC == 9.8.2, GHC == 9.4.8
+extra-source-files:
+  README.md
+extra-doc-files:     CHANGELOG.md
+
+library
+  default-language:    Haskell2010
+  hs-source-dirs:      src
+  default-extensions:  DerivingStrategies
+                       GeneralizedNewtypeDeriving
+                       NamedFieldPuns
+                       NoImplicitPrelude
+                       OverloadedStrings
+
+  ghc-options:         -Wall
+                       -Wcompat
+                       -Wincomplete-record-updates
+                       -Wincomplete-uni-patterns
+                       -Wpartial-fields
+                       -Wredundant-constraints
+                       -Wunused-packages
+                       -Wno-unticked-promoted-constructors
+
+  exposed-modules:     Crypto.KcXAes256
+                       Crypto.XAes256Gcm
+                       Crypto.XAes256Gcm.Key
+                       Crypto.XAes256Gcm.Nonce
+
+  other-modules:       Crypto.XAes256Gcm.Internal
+
+  build-depends:       base >= 4.17 && < 4.22
+                     , bytestring >= 0.11.1 && < 0.13
+                     , crypton >= 0.32 && < 1.1
+                     , memory >= 0.17.0 && < 0.19
+
+test-suite xaes256gcm-test
+  default-language:    Haskell2010
+  type:                exitcode-stdio-1.0
+  main-is:             Main.hs
+  hs-source-dirs:      test
+  default-extensions:  DerivingStrategies
+                       GeneralizedNewtypeDeriving
+                       NamedFieldPuns
+                       NoImplicitPrelude
+                       OverloadedStrings
+
+  ghc-options:         -Wall
+                       -Wcompat
+                       -Wredundant-constraints
+                       -Wincomplete-patterns
+                       -Wincomplete-record-updates
+                       -Wincomplete-uni-patterns
+                       -Wunused-imports
+                       -Wunused-packages
+                       -Wno-unticked-promoted-constructors
+
+  other-modules:       Test.Crypto.XAes256Gcm
+                       Test.Crypto.XAes256Gcm.Gen
+                       Test.Gen
+
+  build-depends:       base >= 4.17 && < 4.22
+                     , base16
+                     , bytestring
+                     , crypton
+                     , hedgehog
+                     , memory
+                     , text
+                     , xaes256gcm
+
+source-repository head
+  type:     git
+  location: git://github.com/intricate/xaes256gcm.git
